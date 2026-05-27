@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicobar — Brand & Marketing, As-Is</title>
+<meta name="description" content="Discovery readout from the DevX × Nicobar workshop. Process, voices, gaps, and where AI fits — without disturbing the craft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,30..100,0..1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1c2e;
+  --ink-soft: #2d3047;
+  --cream: #faf6ef;
+  --cream-deep: #f0e9dc;
+  --paper: #fffefb;
+  --rose: #e9c3cd;
+  --rose-deep: #b46578;
+  --terra: #c4623a;
+  --terra-deep: #7c3c1f;
+  --moss: #5a6b4a;
+  --line: #d8d2c4;
+  --muted: #6b6a64;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter Tight', -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.55;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--ink); color: var(--cream); }
+
+/* ============ NAV ============ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255, 254, 251, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 0.5px solid var(--line);
+  padding: 16px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.04em;
+}
+nav .brand { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: 17px; letter-spacing: -0.01em; }
+nav .brand span { font-weight: 500; font-style: normal; }
+nav .meta { color: var(--muted); }
+nav .meta span { color: var(--ink); }
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  padding: 140px 40px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--cream-deep) 60%, transparent 100%);
+  opacity: 0.55;
+  z-index: -1;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 14px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 40px; height: 0.5px; background: var(--ink);
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(56px, 8vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin-bottom: 40px;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--terra-deep);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+.hero h1 .ampersand {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--rose-deep);
+  font-size: 0.9em;
+  display: inline-block;
+  transform: translateY(0.08em);
+}
+.hero-lede {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 480px;
+  margin-bottom: 48px;
+  letter-spacing: -0.01em;
+}
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px 48px;
+  border-top: 0.5px solid var(--line);
+  padding-top: 28px;
+  max-width: 520px;
+}
+.hero-meta dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.hero-meta dd {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.hero-quote {
+  align-self: end;
+  padding-bottom: 20px;
+  position: relative;
+}
+.hero-quote::before {
+  content: '"';
+  font-family: 'Fraunces', serif;
+  font-size: 160px;
+  position: absolute;
+  top: -80px; left: -20px;
+  color: var(--rose-deep);
+  opacity: 0.18;
+  line-height: 1;
+}
+.hero-quote blockquote {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.hero-quote cite {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-style: normal;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-quote cite::before {
+  content: ''; width: 24px; height: 0.5px; background: var(--muted);
+}
+
+/* ============ TABLE OF CONTENTS ============ */
+.toc {
+  padding: 64px 40px;
+  border-top: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+  background: var(--cream);
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.toc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: sticky; top: 100px;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 48px;
+}
+.toc-grid a {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 0.5px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+  align-items: baseline;
+  transition: padding 0.3s ease, color 0.3s ease;
+}
+.toc-grid a:hover { padding-left: 8px; color: var(--terra-deep); }
+.toc-grid .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.toc-grid .label {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ============ SECTION GENERIC ============ */
+section.chapter {
+  padding: 120px 40px;
+  border-bottom: 0.5px solid var(--line);
+  position: relative;
+}
+.chapter-head {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 48px;
+  margin-bottom: 80px;
+  align-items: start;
+}
+.chapter-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 12px;
+  position: sticky; top: 100px;
+}
+.chapter-num strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 32px;
+  color: var(--terra-deep);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.chapter-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+.chapter-title em { font-style: italic; color: var(--terra-deep); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.chapter-kicker {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 720px;
+  letter-spacing: -0.01em;
+}
+
+.prose {
+  max-width: 720px;
+  margin-left: 188px;
+}
+.prose p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  color: var(--ink-soft);
+}
+.prose p:first-of-type::first-letter {
+  font-family: 'Fraunces', serif;
+  font-size: 64px;
+  font-weight: 300;
+  float: left;
+  line-height: 0.85;
+  margin: 4px 12px 0 0;
+  color: var(--terra-deep);
+  font-style: italic;
+}
+.prose strong { color: var(--ink); font-weight: 500; }
+.prose em { font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; color: var(--ink); font-size: 19px; }
+
+/* ============ THE PROCESS FLOW ============ */
+.flow {
+  margin-left: 188px;
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+.flow-step {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 0.5px solid var(--line);
+  align-items: start;
+  position: relative;
+}
+.flow-step:first-child { border-top: 0.5px solid var(--line); }
+.flow-step .step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  padding-top: 4px;
+}
+.flow-step .step-num strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+.flow-step h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.flow-step .owner {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terra-deep);
+}
+.flow-step p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.flow-step .tools {
+  margin-top: 10px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.flow-step .tools span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  background: var(--cream);
+  border: 0.5px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-soft);
+}
+
+/* ============ TOUCHPOINTS GRID ============ */
+.touchpoints {
+  margin-left: 188px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 0.5px solid var(--line);
+  border-left: 0.5px solid var(--line);
+}
+.tp {
+  padding: 28px;
+  border-right: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+  position: relative;
+}
+.tp .tp-type {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.tp h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+}
+.tp p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.tp .owner {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--terra-deep);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============ TIMELINE ============ */
+.timeline {
+  margin-left: 188px;
+  margin-top: 40px;
+  position: relative;
+  padding: 60px 0 40px;
+}
+.timeline-track {
+  height: 0.5px;
+  background: var(--ink);
+  position: relative;
+}
+.timeline-point {
+  position: absolute;
+  top: -8px;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.timeline-point .dot {
+  width: 16px; height: 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.timeline-point.accent .dot {
+  background: var(--terra);
+  border-color: var(--terra);
+}
+.timeline-point .label {
+  margin-top: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.timeline-point .label strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.timeline-cap {
+  text-align: center;
+  margin-top: 80px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 28px;
+  color: var(--terra-deep);
+  letter-spacing: -0.02em;
+}
+
+/* ============ NL DRIFT ZOOM ============ */
+.drift {
+  margin-left: 188px;
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+.drift-step {
+  padding: 28px 24px;
+  border: 0.5px solid var(--line);
+  border-right: none;
+  background: var(--paper);
+  position: relative;
+}
+.drift-step:last-child { border-right: 0.5px solid var(--line); }
+.drift-step .num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+.drift-step .num strong {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 36px;
+  color: var(--terra-deep);
+  font-weight: 400;
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.drift-step h5 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+}
+.drift-step p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.drift-step::after {
+  content: '→';
+  position: absolute;
+  right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--muted);
+  background: var(--paper);
+  width: 20px; text-align: center;
+  z-index: 2;
+}
+.drift-step:last-child::after { display: none; }
+.drift-callout {
+  margin-left: 188px;
+  margin-top: 24px;
+  padding: 20px 28px;
+  background: var(--rose);
+  border-left: 3px solid var(--rose-deep);
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: calc(100% - 188px);
+}
+.drift-callout strong {
+  font-style: normal;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ============ VOICES ============ */
+.voices {
+  margin-left: 188px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.voice {
+  padding: 32px;
+  background: var(--cream);
+  border-radius: 2px;
+  position: relative;
+  border-left: 3px solid var(--ink);
+}
+.voice.akshi { border-left-color: var(--terra); }
+.voice.anurodh { border-left-color: var(--moss); }
+.voice.sida { border-left-color: var(--rose-deep); }
+.voice .who {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.voice .who strong {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  display: inline;
+}
+.voice blockquote {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+/* ============ GAPS GRID ============ */
+.gaps {
+  margin-left: 188px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 0.5px solid var(--line);
+}
+.gap {
+  padding: 28px;
+  background: var(--paper);
+  position: relative;
+  transition: background 0.3s ease;
+}
+.gap:hover { background: var(--cream); }
+.gap .gap-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+.gap h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.gap p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.gap .source {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terra-deep);
+}
+.gap .source::before { content: '— '; }
+
+/* ============ AI INTERVENTIONS ============ */
+.interventions {
+  margin-left: 188px;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border-top: 0.5px solid var(--line);
+  border-bottom: 0.5px solid var(--line);
+}
+.intervention {
+  display: grid;
+  grid-template-columns: 56px 1fr 1fr 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  background: var(--paper);
+  align-items: start;
+}
+.intervention .ix-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 40px;
+  color: var(--terra-deep);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.intervention h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.intervention .ix-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.intervention p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.intervention .preserves {
+  border-left: 2px solid var(--moss);
+  padding-left: 16px;
+}
+.intervention .removes {
+  border-left: 2px solid var(--terra);
+  padding-left: 16px;
+}
+
+/* ============ DOCS LIST ============ */
+.docs-list {
+  margin-left: 188px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 64px;
+}
+.docs-category {
+  margin-bottom: 40px;
+}
+.docs-category h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terra-deep);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 0.5px solid var(--line);
+}
+.docs-list ul { list-style: none; }
+.docs-list li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  font-family: 'Fraunces', serif;
+  font-size: 16px;
+  color: var(--ink);
+  align-items: baseline;
+  border-bottom: 0.5px solid var(--cream-deep);
+}
+.docs-list li::before {
+  content: '□';
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--muted);
+}
+.docs-list .why {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: 36px;
+  margin-top: 2px;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+/* ============ CLOSING ============ */
+.closing {
+  padding: 160px 40px;
+  text-align: center;
+  background: var(--ink);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.closing::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, var(--terra) 0%, transparent 60%);
+  opacity: 0.15;
+  pointer-events: none;
+}
+.closing-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 48px;
+  display: flex; align-items: center; gap: 14px;
+  justify-content: center;
+}
+.closing-eyebrow::before, .closing-eyebrow::after {
+  content: ''; width: 40px; height: 0.5px; background: var(--rose);
+}
+.closing h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 1000px;
+  margin: 0 auto 48px;
+}
+.closing h2 em {
+  font-style: italic;
+  color: var(--rose);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.closing p {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.5;
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--cream-deep);
+  letter-spacing: -0.01em;
+}
+
+footer {
+  padding: 40px;
+  background: var(--ink);
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(250, 246, 239, 0.5);
+  text-transform: uppercase;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero h1, .hero-lede, .hero-meta, .hero-quote {
+  animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero h1 { animation-delay: 0.1s; }
+.hero-lede { animation-delay: 0.3s; }
+.hero-meta { animation-delay: 0.5s; }
+.hero-quote { animation-delay: 0.7s; }
+
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  nav { padding: 14px 20px; }
+  nav .meta { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 110px 20px 60px; gap: 60px; }
+  .hero::before { width: 100%; height: 40%; top: auto; bottom: 0; }
+  .toc { grid-template-columns: 1fr; padding: 48px 20px; gap: 24px; }
+  .toc-grid { grid-template-columns: 1fr; gap: 0; }
+  section.chapter { padding: 80px 20px; }
+  .chapter-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 48px; }
+  .chapter-num { position: static; padding-top: 0; }
+  .prose, .flow, .touchpoints, .timeline, .drift, .drift-callout, .voices, .gaps, .interventions, .docs-list { margin-left: 0; }
+  .touchpoints { grid-template-columns: 1fr; }
+  .drift { grid-template-columns: 1fr; }
+  .drift-step { border-right: 0.5px solid var(--line); border-bottom: none; }
+  .drift-step:last-child { border-bottom: 0.5px solid var(--line); }
+  .drift-step::after { content: '↓'; right: 50%; top: auto; bottom: -14px; transform: translateX(50%); }
+  .voices { grid-template-columns: 1fr; }
+  .gaps { grid-template-columns: 1fr; }
+  .intervention { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+  .docs-list { grid-template-columns: 1fr; gap: 32px; }
+  .flow-step { grid-template-columns: 60px 1fr; }
+  .flow-step p { grid-column: 1 / -1; }
+  .closing { padding: 100px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Nicobar <span>× DevX</span></div>
+  <div class="meta">Discovery readout · <span>v1.0</span></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Brand &amp; Marketing · As-Is</div>
+    <h1>The brand <em>thinks</em>.<br>The machine <span class="ampersand">&amp;</span><br>the <em>handoffs</em> drift.</h1>
+    <p class="hero-lede">A readout of how Nicobar's brand and marketing team actually works today — drawn strictly from what was said in the discovery workshop. Where the craft is strong, where the manufacturing weighs heaviest, and where AI can sit in service of the brand without disturbing what makes it Nicobar.</p>
+    <dl class="hero-meta">
+      <div><dt>Prepared for</dt><dd>Internal · DevX outcome team</dd></div>
+      <div><dt>Source</dt><dd>1h 50m workshop transcript</dd></div>
+      <div><dt>Subjects</dt><dd>Akshi, Anurodh, Sida, Aditi</dd></div>
+      <div><dt>Status</dt><dd>As-is, no recommendations yet</dd></div>
+    </dl>
+  </div>
+  <aside class="hero-quote">
+    <blockquote>This process is very well documented. It's actually something that we run very well — maybe too well. Too much of a process, but it's very well done.</blockquote>
+    <cite>Anurodh, on the campaign workflow</cite>
+  </aside>
+</section>
+
+<!-- ============ TOC ============ -->
+<section class="toc">
+  <div class="toc-label">Contents</div>
+  <div class="toc-grid">
+    <a href="#one"><span class="num">01</span><span class="label">Where the customer meets the brand</span></a>
+    <a href="#two"><span class="num">02</span><span class="label">The campaign engine, end to end</span></a>
+    <a href="#three"><span class="num">03</span><span class="label">From inspiration to the brief</span></a>
+    <a href="#four"><span class="num">04</span><span class="label">Three months, one launch</span></a>
+    <a href="#five"><span class="num">05</span><span class="label">The newsletter drift</span></a>
+    <a href="#six"><span class="num">06</span><span class="label">Voices in the room</span></a>
+    <a href="#seven"><span class="num">07</span><span class="label">Where the system bends</span></a>
+    <a href="#eight"><span class="num">08</span><span class="label">Where AI sits without disturbing craft</span></a>
+    <a href="#nine"><span class="num">09</span><span class="label">What we need from the team next</span></a>
+    <a href="#ten"><span class="num">10</span><span class="label">A note on what this engagement is</span></a>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 1: TOUCHPOINTS ============ -->
+<section class="chapter" id="one">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>01</strong>The map</div>
+    <div>
+      <h1 class="chapter-title">Where the <em>customer</em> meets the brand.</h1>
+      <p class="chapter-kicker">Six surfaces, online and offline. One is a partner. One is a physical store. The rest are owned channels — and the team aims to thread them sequentially, even when the journey is imperfect.</p>
+    </div>
+  </div>
+
+  <div class="touchpoints">
+    <div class="tp">
+      <div class="tp-type">Digital · Owned</div>
+      <h4>Instagram, Facebook, YouTube, Pinterest</h4>
+      <p>Social-first storytelling surface. "Where we have a bit more fun," in Akshi's words. Treated differently to ads — more brand, less direct response.</p>
+      <div class="owner">Social lead · Akshi</div>
+    </div>
+    <div class="tp">
+      <div class="tp-type">Digital · Owned</div>
+      <h4>brand.com</h4>
+      <p>Primary D2C surface. 85% of traffic is mobile. Homepage, PLP, PDP, storytelling pages — built on Shopify with a third-party Maker overlay for design flexibility.</p>
+      <div class="owner">Web lead · Sida</div>
+    </div>
+    <div class="tp">
+      <div class="tp-type">Digital · Partner</div>
+      <h4>Tata Cliq Luxe</h4>
+      <p>The one external channel partner currently active. Functions as a marketplace presence; not the brand's primary surface.</p>
+      <div class="owner">Cross-functional</div>
+    </div>
+    <div class="tp">
+      <div class="tp-type">Digital · Paid</div>
+      <h4>Performance marketing · Meta &amp; Pinterest</h4>
+      <p>Paid acquisition. Landing customers directly on PDP converts better than collection or storytelling pages — a known tension the team keeps relitigating.</p>
+      <div class="owner">Ads lead · Snigdha</div>
+    </div>
+    <div class="tp">
+      <div class="tp-type">Digital · CRM</div>
+      <h4>Newsletter &amp; WhatsApp</h4>
+      <p>Sequential journeys: NL one immerses the user in storytelling, NL two takes them to the PLP/PDP. Sent via MoEngage (NL) and GoQuick (WhatsApp).</p>
+      <div class="owner">CRM lead</div>
+    </div>
+    <div class="tp">
+      <div class="tp-type">Physical · Owned</div>
+      <h4>Stores</h4>
+      <p>The offline touchpoint. Mentioned but not deep-explored in this session — the call focused on online. Worth a dedicated workshop later.</p>
+      <div class="owner">Retail (out of scope today)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2: THE PROCESS ============ -->
+<section class="chapter" id="two">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>02</strong>The engine</div>
+    <div>
+      <h1 class="chapter-title">The campaign engine, <em>end to end</em>.</h1>
+      <p class="chapter-kicker">Once merch is finalised, brand picks up the baton. Eight stages, each with its own owner, output, and tooling. The process is — as Anurodh put it — very well documented. Maybe too well.</p>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="step-num"><strong>01</strong>start</div>
+      <div>
+        <h4>Design walkthrough</h4>
+        <div class="owner">Design team → Brand team</div>
+      </div>
+      <div>
+        <p>Brand team sits with design to absorb the differentiators of the collection, the newness coming through, the design intent. This is where the brand team first encounters the physical product.</p>
+        <div class="tools"><span>Verbal</span><span>Live walkthrough</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num"><strong>02</strong></div>
+      <div>
+        <h4>Lookbook &amp; season plan</h4>
+        <div class="owner">Design + Merch</div>
+      </div>
+      <div>
+        <p>Design produces the lookbook. Merch produces the season plan — sell-through targets, business objectives, the commercial frame. These become the source material for the brief.</p>
+        <div class="tools"><span>Google Slides</span><span>Sheets</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num"><strong>03</strong></div>
+      <div>
+        <h4>Marketing brief</h4>
+        <div class="owner">Brand team · Akshi</div>
+      </div>
+      <div>
+        <p>Encapsulates everything from design and merch. Contains primary/secondary/tertiary audience, key talking points, business objectives, the four-pillar overlay (occasion, styling, silhouettes, craft), and the marketing mix channel plan.</p>
+        <div class="tools"><span>Google Slides</span><span>Brief template</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num"><strong>04</strong></div>
+      <div>
+        <h4>Creative concept</h4>
+        <div class="owner">Brand → Creative head / VD head</div>
+      </div>
+      <div>
+        <p>Marketing brief handed to creative head. They develop the creative concept — visual references, treatment, whether the campaign leads with video or stills. The activation calendar lives here too.</p>
+        <div class="tools"><span>Figma</span><span>Visual references</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num"><strong>05</strong></div>
+      <div>
+        <h4>Shoot &amp; production</h4>
+        <div class="owner">Production head + external partners</div>
+      </div>
+      <div>
+        <p>Cross-functional decision on talent, models, production house. In-house: production head, art director, content producer, some photographers. External: photographers, videographers, model agencies, full production houses for tentpole campaigns.</p>
+        <div class="tools"><span>External vendors</span><span>Model agencies</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num"><strong>06</strong></div>
+      <div>
+        <h4>Post-production</h4>
+        <div class="owner">VD team + in-house</div>
+      </div>
+      <div>
+        <p>Videos treated. Stills colour-graded. Assets prepared for the next stage. Sign-off by photography or VD team is required at this gate.</p>
+        <div class="tools"><span>Adobe suite</span><span>Internal sign-off</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num"><strong>07</strong></div>
+      <div>
+        <h4>Channel packaging &amp; copy</h4>
+        <div class="owner">VD team + content writing</div>
+      </div>
+      <div>
+        <p>The same overarching theme, packaged differently per channel. NL one way, ad another, social with more play, catalogues and PR with yet another treatment. Each channel gets its own brief at this layer.</p>
+        <div class="tools"><span>Figma</span><span>Copy docs</span></div>
+      </div>
+    </div>
+
+    <div class="flow-step">
+      <div class="step-num"><strong>08</strong>end</div>
+      <div>
+        <h4>Distribution</h4>
+        <div class="owner">Channel leads</div>
+      </div>
+      <div>
+        <p>NL through MoEngage (Figma → HTML build by tech → cohort send). WhatsApp through GoQuick (same brief-to-build flow). Ads through Meta &amp; Pinterest. Social hand-rolled by team.</p>
+        <div class="tools"><span>MoEngage</span><span>GoQuick</span><span>Meta Ads</span><span>Pinterest</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 3: INSPIRATION ============ -->
+<section class="chapter" id="three">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>03</strong>Upstream</div>
+    <div>
+      <h1 class="chapter-title">From <em>inspiration</em> to the brief.</h1>
+      <p class="chapter-kicker">The campaign engine doesn't start with the brief. It starts a year earlier, in the creative directors' room, with the yearly inspiration deck.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p><em>One year before a season goes live</em>, the creative directors — Raji and Chundra, who cover apparel and home respectively — start work on the year's concept. SS27 already exists as a working document. The creative team takes inspiration from those themes and translates them into products. The themes get a full sign-off from Simran, creative director and co-founder, before anything moves forward.</p>
+    <p>For the year that's currently in motion — <strong>February 2026 through January 2027</strong> — the theme is <em>Rivers of India</em>. Every collection inside this window is inspired by a river. Ganga, Narmada, Yamuna. Each river has its own personality, its own colour palette, its own narrative.</p>
+    <p>This is the upstream creative work — done deeply, done early, done with care. By the time the marketing brief is written, the deepest creative thinking has already happened. <strong>The brief is a destination, not a beginning.</strong></p>
+    <p>What gets added at the brief layer is the operating overlay: how to show <em>occasion</em>, how to show <em>styling</em>, how to emphasise <em>visibly different silhouettes</em>, how to communicate <em>craft</em>. These four pillars came out of customer interviews over the last six months. They are, in Anurodh's framing, what should pattern every communication — not all of them every time, but as the templates the team works against.</p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 4: TIMELINE ============ -->
+<section class="chapter" id="four">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>04</strong>The clock</div>
+    <div>
+      <h1 class="chapter-title">Three months, <em>one launch</em>.</h1>
+      <p class="chapter-kicker">A concrete example, from Akshi: the launch going live on 6 August. From design briefing to customer-facing campaign in roughly thirteen weeks.</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-track">
+      <div class="timeline-point accent" style="left: 0%;">
+        <div class="dot"></div>
+        <div class="label"><strong>5 May</strong>Design briefing</div>
+      </div>
+      <div class="timeline-point" style="left: 32%;">
+        <div class="dot"></div>
+        <div class="label"><strong>1 Jul</strong>Samples to photo team</div>
+      </div>
+      <div class="timeline-point" style="left: 50%;">
+        <div class="dot"></div>
+        <div class="label"><strong>15 Jul</strong>Photoshoot</div>
+      </div>
+      <div class="timeline-point" style="left: 78%;">
+        <div class="dot"></div>
+        <div class="label"><strong>5 Aug</strong>Soft store launch</div>
+      </div>
+      <div class="timeline-point accent" style="left: 100%;">
+        <div class="dot"></div>
+        <div class="label"><strong>6 Aug</strong>Go-live</div>
+      </div>
+    </div>
+    <div class="timeline-cap">~ three months, end to end</div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 5: NL DRIFT ============ -->
+<section class="chapter" id="five">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>05</strong>The drift</div>
+    <div>
+      <h1 class="chapter-title">The newsletter <em>drift</em>.</h1>
+      <p class="chapter-kicker">The only gap the team volunteered, before being asked. Akshi self-identified this and named it. It's our cleanest wedge.</p>
+    </div>
+  </div>
+
+  <div class="drift">
+    <div class="drift-step">
+      <div class="num"><strong>i</strong>Interpretation one</div>
+      <h5>Monthly NL calendar</h5>
+      <p>Marketing team discusses with X10X and the CRM lead. An Excel calendar gets drawn up for the month. First take on what the NLs should do.</p>
+    </div>
+    <div class="drift-step">
+      <div class="num"><strong>ii</strong>Interpretation two</div>
+      <h5>The brief, written</h5>
+      <p>Marketing team writes a small brief from the calendar. The brief is handed to content and visual design teams.</p>
+    </div>
+    <div class="drift-step">
+      <div class="num"><strong>iii</strong>Interpretation three</div>
+      <h5>Content interprets</h5>
+      <p>Content team reads the brief and writes the copy in their understanding of what was meant. A second translation of intent.</p>
+    </div>
+    <div class="drift-step">
+      <div class="num"><strong>iv</strong>Interpretation four</div>
+      <h5>VD designs</h5>
+      <p>Visual design takes the copy and the brief, designs in Figma. A third translation. The output is sometimes quite removed from where it started.</p>
+    </div>
+  </div>
+
+  <div class="drift-callout">
+    <strong>Akshi's words, verbatim</strong>
+    "What we found recently is that the actual brief versus the final output is sometimes quite removed from each other. So we have to keep revisiting the brief and understanding what the intent of the NL was."
+  </div>
+</section>
+
+<!-- ============ CHAPTER 6: VOICES ============ -->
+<section class="chapter" id="six">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>06</strong>The voices</div>
+    <div>
+      <h1 class="chapter-title">Voices in <em>the room</em>.</h1>
+      <p class="chapter-kicker">Five people spoke meaningfully. Each one sees a different layer of the same machine. The next conversation with each of them should start from their own words.</p>
+    </div>
+  </div>
+
+  <div class="voices">
+    <div class="voice akshi">
+      <div class="who"><strong>Akshi</strong> · brand &amp; marketing lead</div>
+      <blockquote>I think one is scale — for ads, if you want to do various kinds in various funnels, I don't think we are able to do as much as we'd like. Two, when we do a shoot, we really struggle taking that asset back and contextualising it for the occasion and styling. Three, sign-offs — we are a very visually driven brand, so everything has to be signed off by photography or VD. That becomes the bottleneck.</blockquote>
+    </div>
+
+    <div class="voice anurodh">
+      <div class="who"><strong>Anurodh</strong> · ceo &amp; co-founder</div>
+      <blockquote>When we want to show that shirt for travel, then for the office, then for an occasion — we want to show it for three different occasions. Now we'll have to do three shoots if we had to do it. That becomes too difficult, too time-consuming, too expensive.</blockquote>
+    </div>
+
+    <div class="voice sida">
+      <div class="who"><strong>Sida</strong> · web &amp; digital channel lead</div>
+      <blockquote>All of our understanding is very specific to my channel — what's working, what's not. But maybe if there's a way to have an integrated report — because the behaviour of someone who's seen content on WhatsApp might not be very different from how they're interacting with it on social media. We don't look at it from an overall view.</blockquote>
+    </div>
+
+    <div class="voice">
+      <div class="who"><strong>Aditi</strong> · customer care</div>
+      <blockquote>We get the feedback in the form of a Google spreadsheet and we do the analysis, but this is all manual. Anytime a query comes related to tech or maybe a digital issue, we forward it to consulting or maybe a product issue. It's being all manually done as of now.</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 7: GAPS ============ -->
+<section class="chapter" id="seven">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>07</strong>The strain</div>
+    <div>
+      <h1 class="chapter-title">Where the system <em>bends</em>.</h1>
+      <p class="chapter-kicker">Eight pressure points, drawn strictly from what was said. None of these are theory. Each one was named in the room.</p>
+    </div>
+  </div>
+
+  <div class="gaps">
+    <div class="gap">
+      <div class="gap-num">G·01</div>
+      <h4>Ad scale across funnels</h4>
+      <p>The team can't produce the volume of ad variations they want across different funnel stages and audiences. Production is linear in headcount.</p>
+      <div class="source">Akshi</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·02</div>
+      <h4>One shoot, many occasions</h4>
+      <p>Showing the same piece for travel, office, and occasion needs three separate shoots. The asset doesn't get reused across contexts without going back to the stylist.</p>
+      <div class="source">Anurodh + Akshi</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·03</div>
+      <h4>Sign-off bottlenecks</h4>
+      <p>Every asset needs photography or VD approval. The visual rigour is the brand's strength — and also where everything queues up.</p>
+      <div class="source">Akshi</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·04</div>
+      <h4>NL brief drift</h4>
+      <p>Three interpretation layers between marketing's intent and what the customer sees. The team is actively trying to tighten this.</p>
+      <div class="source">Akshi</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·05</div>
+      <h4>Per-channel briefing load</h4>
+      <p>Each channel — NL, WhatsApp, web, ads, social — gets its own brief written from the overarching creative concept. Time-consuming even with templates.</p>
+      <div class="source">Akshi</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·06</div>
+      <h4>Reporting is channel-siloed</h4>
+      <p>No integrated view across channels. The same customer's behaviour on WhatsApp, IG, and web is read separately — patterns across the journey are invisible.</p>
+      <div class="source">Sida</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·07</div>
+      <h4>Feedback is manual</h4>
+      <p>Fairing + post-delivery WhatsApp feedback gets compiled into a Google Sheet and routed by hand to tech, quality, or digital teams.</p>
+      <div class="source">Aditi</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·08</div>
+      <h4>Storytelling vs PDP debate</h4>
+      <p>Storytelling pages lose conversion to the extra funnel step. Direct-to-PDP wins on numbers, loses on brand depth. No clean rule of when to use which.</p>
+      <div class="source">Sida</div>
+    </div>
+    <div class="gap">
+      <div class="gap-num">G·09</div>
+      <h4>Brand anchors not landing on homepage</h4>
+      <p>"Design-led, contemporary Indian, mindful." Anurodh openly questioned whether the homepage communicates this. A homepage rethink is already in informal discussion.</p>
+      <div class="source">Anurodh</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 8: AI INTERVENTIONS ============ -->
+<section class="chapter" id="eight">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>08</strong>Where AI fits</div>
+    <div>
+      <h1 class="chapter-title">Where AI <em>sits</em> without disturbing craft.</h1>
+      <p class="chapter-kicker">Nicobar is a craft-led brand. The interventions below are designed to remove drudgery, not creative judgement. Each one names what it preserves and what it removes.</p>
+    </div>
+  </div>
+
+  <div class="interventions">
+
+    <div class="intervention">
+      <div class="ix-num">i</div>
+      <div>
+        <div class="ix-label">Targets — G·04</div>
+        <h4>Brief enforcement, not brief replacement</h4>
+        <p>A doctrine-aware layer reads every NL brief and flags drift between intent, copy, and design before it ships. A check, not an author.</p>
+      </div>
+      <div class="preserves">
+        <div class="ix-label">Preserves</div>
+        <p>Akshi's brief-writing craft. Content's voice. VD's eye. The current workflow stays intact.</p>
+      </div>
+      <div class="removes">
+        <div class="ix-label">Removes</div>
+        <p>The retrospective "we have to keep revisiting the brief" cycle. Drift caught at the third interpretation, before customer sees it.</p>
+      </div>
+    </div>
+
+    <div class="intervention">
+      <div class="ix-num">ii</div>
+      <div>
+        <div class="ix-label">Targets — G·02</div>
+        <h4>Occasion-contextualised asset variants</h4>
+        <p>One shoot, multiple occasion treatments. AI generates contextual variants of the same hero asset for travel, office, dinner — anchored to the original shoot direction, the model, the lighting.</p>
+      </div>
+      <div class="preserves">
+        <div class="ix-label">Preserves</div>
+        <p>The shoot itself stays a craft act. Photographer, stylist, model — unchanged. Simran's creative direction unchanged.</p>
+      </div>
+      <div class="removes">
+        <div class="ix-label">Removes</div>
+        <p>The need for three physical shoots to communicate three occasions. The stylist-trip-back loop.</p>
+      </div>
+    </div>
+
+    <div class="intervention">
+      <div class="ix-num">iii</div>
+      <div>
+        <div class="ix-label">Targets — G·01, G·05</div>
+        <h4>Channel-aware brief multiplication</h4>
+        <p>From one creative concept, AI drafts the channel-specific briefs — NL, WhatsApp, ad, social, web — each tuned to that channel's voice. Akshi reviews and edits, doesn't write from blank.</p>
+      </div>
+      <div class="preserves">
+        <div class="ix-label">Preserves</div>
+        <p>Marketing's strategic call on the creative concept. Channel-specific tonality the team has built. Editorial review.</p>
+      </div>
+      <div class="removes">
+        <div class="ix-label">Removes</div>
+        <p>The blank-page tax on every channel brief. The volume bottleneck on ad variations.</p>
+      </div>
+    </div>
+
+    <div class="intervention">
+      <div class="ix-num">iv</div>
+      <div>
+        <div class="ix-label">Targets — G·06</div>
+        <h4>Integrated journey view</h4>
+        <p>A single customer view across NL, WhatsApp, IG, web — answering Sida's exact ask. Not a dashboard for dashboards' sake; a feed that surfaces patterns across the customer's actual journey.</p>
+      </div>
+      <div class="preserves">
+        <div class="ix-label">Preserves</div>
+        <p>Each channel lead's existing reporting and ownership. No tool replaced — a layer above them.</p>
+      </div>
+      <div class="removes">
+        <div class="ix-label">Removes</div>
+        <p>The narrow point-of-view problem. Pattern blindness across channels.</p>
+      </div>
+    </div>
+
+    <div class="intervention">
+      <div class="ix-num">v</div>
+      <div>
+        <div class="ix-label">Targets — G·07</div>
+        <h4>Feedback-to-insight engine</h4>
+        <p>Aditi's manual Google Sheet routing replaced by a classifier that themes feedback (fit, fabric, occasion, delivery, tech, brand), routes it automatically, and surfaces weekly patterns to brand and ops.</p>
+      </div>
+      <div class="preserves">
+        <div class="ix-label">Preserves</div>
+        <p>Aditi's judgement on edge cases. The relationship the CRM team has with the customer voice.</p>
+      </div>
+      <div class="removes">
+        <div class="ix-label">Removes</div>
+        <p>Manual compilation. The delay between customer feedback and the brand team learning from it.</p>
+      </div>
+    </div>
+
+    <div class="intervention">
+      <div class="ix-num">vi</div>
+      <div>
+        <div class="ix-label">Targets — G·08, G·09</div>
+        <h4>Adaptive routing — storytelling vs PDP</h4>
+        <p>The customer's state — new, returning, lapsed, logged in — decides whether they land on the storytelling page or jump to PDP. Not a rule the channel lead has to remember; a routing layer.</p>
+      </div>
+      <div class="preserves">
+        <div class="ix-label">Preserves</div>
+        <p>Storytelling pages stay. They serve the right customer. Brand depth is not sacrificed for conversion.</p>
+      </div>
+      <div class="removes">
+        <div class="ix-label">Removes</div>
+        <p>The recurring storytelling-vs-conversion debate. The funnel-step cost on returning customers.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CHAPTER 9: DOCS ============ -->
+<section class="chapter" id="nine">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>09</strong>The ask</div>
+    <div>
+      <h1 class="chapter-title">What we need <em>from the team</em> next.</h1>
+      <p class="chapter-kicker">Anurodh offered samples at the end of the call. This is the list. Partial is fine — start with whatever's easiest to share.</p>
+    </div>
+  </div>
+
+  <div class="docs-list">
+    <aside>
+      <p style="font-family: 'Fraunces', serif; font-size: 17px; font-style: italic; color: var(--ink-soft); line-height: 1.5;">No rush on completeness. We'd rather see a few real documents than a polished, idealised version of the process.</p>
+    </aside>
+    <div>
+      <div class="docs-category">
+        <h4>Brand &amp; Creative</h4>
+        <ul>
+          <li>Rivers of India creative deck — and the prior year's annual deck</li>
+          <li>Latest yearly inspiration deck (SS27 if shareable)</li>
+          <li>Brand guidelines / tonality document, if one exists</li>
+          <li>The latest lookbook</li>
+          <li>The latest season plan with sell-through targets</li>
+        </ul>
+      </div>
+
+      <div class="docs-category">
+        <h4>Briefs in flight</h4>
+        <ul>
+          <li>A recent marketing brief (ideally for a campaign already live)</li>
+          <li>The creative concept deck that came out of it</li>
+          <li>One NL brief — the kind that drifts through three interpretations</li>
+          <li>One WhatsApp campaign brief</li>
+          <li>One ad creative brief (Meta or Pinterest)</li>
+        </ul>
+      </div>
+
+      <div class="docs-category">
+        <h4>Reporting templates</h4>
+        <ul>
+          <li>Channel-wise reporting templates currently in use (NL, ads, social, web)</li>
+          <li>The monthly NL calendar Excel</li>
+          <li>Aditi's feedback Google Sheet — a recent sample</li>
+        </ul>
+      </div>
+
+      <div class="docs-category">
+        <h4>Site &amp; tech</h4>
+        <ul>
+          <li>Current PDP wireframe or design file</li>
+          <li>List of third-party tools integrated (Maker, Glood, Quick Pass, ClickPost, Fairing, MoEngage, GoQuick)</li>
+          <li>Site performance / Lighthouse reports if available</li>
+        </ul>
+      </div>
+
+      <div class="docs-category">
+        <h4>One more ask</h4>
+        <ul>
+          <li>The next workshop — please include Simran. The pillars are her vision. The doctrine work will lean on her voice.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 10: A NOTE ============ -->
+<section class="chapter" id="ten">
+  <div class="chapter-head">
+    <div class="chapter-num"><strong>10</strong>A note</div>
+    <div>
+      <h1 class="chapter-title">On what this engagement <em>is</em>.</h1>
+      <p class="chapter-kicker">A short framing, so the team's expectations and ours stay aligned.</p>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Nicobar's brand and marketing team isn't broken. The creative direction is deep, the brief discipline is rare for a brand this size, the channel execution is competent, the customer feedback collection actually happens. What we heard in the room was a team running a craft process at industrial volume — and the friction shows up at the edges, in the handoffs, in the manual loops between strong human work.</p>
+    <p>The job of this engagement is not to redesign that team's work. It is to <em>build the infrastructure layer that lets their work scale</em>. Doctrine where there is implicit tonality. Variation where there is repeated effort. Routing where there is judgment about a customer state. Pattern-surfacing where there is a Google Sheet.</p>
+    <p>The test for every intervention we propose is the same. <strong>Does it remove drudgery and preserve craft? Does it shorten the distance between the brand's intent and what the customer sees? Does it free Simran, Akshi, Sida, and Aditi to spend more time on the work only they can do?</strong></p>
+    <p>If yes, we build. If not, we don't. That discipline is the whole engagement.</p>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing">
+  <div class="closing-eyebrow">The frame</div>
+  <h2>Preserve the <em>artisan</em>.<br>Remove the <em>manual</em>.<br>Scale the <em>signal</em>.</h2>
+  <p>This is the as-is. The next document is the doctrine — and it should be co-authored with Simran in the room.</p>
+</section>
+
+<footer>
+  <div>Nicobar × DevX · Discovery readout</div>
+  <div>Prepared by the outcome team</div>
+</footer>
+
+<script>
+// Reveal-on-scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('section.chapter > .chapter-head, .flow-step, .tp, .voice, .gap, .intervention, .timeline-point, .drift-step').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
